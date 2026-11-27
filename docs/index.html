@@ -116,7 +116,7 @@ async function load() {
     document.getElementById("sub").textContent = "Leaderboard not published yet.";
     return;
   }
-  document.getElementById("sub").textContent = "Last update " + data.updated + " IST · refreshes every minute";
+  document.getElementById("sub").textContent = "Board last changed " + data.updated + " IST · new pushes are checked every minute";
   document.getElementById("repo").textContent = data.repo_name;
   document.getElementById("perday").textContent = data.submissions_per_day;
   if (current === null) {
@@ -128,6 +128,24 @@ async function load() {
 }
 load();
 setInterval(load, 60000);
+
+// ---- easter eggs -----------------------------------------------------------
+console.log("%cCurious one, eh?", "font-size:16px;color:#4fd1a5;font-weight:bold");
+console.log("Every bot in this market has a name for a reason. Some talk, some whisper, one just writes.");
+(function () {
+  const code = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+  let i = 0;
+  document.addEventListener("keydown", e => {
+    i = (e.key === code[i]) ? i + 1 : (e.key === code[0] ? 1 : 0);
+    if (i === code.length) {
+      i = 0;
+      const n = document.querySelector(".note");
+      n.innerHTML = "<b style='color:#f2c94c'>You found the secret.</b> The birds know things the book doesn't. " +
+                    "Count what the Scribe buys, A&nbsp;=&nbsp;1. Midas is generous exactly once a day.";
+    }
+  });
+})();
+
 </script>
 </body>
 </html>

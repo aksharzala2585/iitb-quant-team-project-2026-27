@@ -2,11 +2,12 @@ name: Score bots
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # starts a run every 5 min; each run keeps checking every minute (see league/loop.sh)
-  workflow_dispatch:          # "Run workflow" button for a manual start
+    - cron: "*/15 * * * *"  # backup only; GitHub often runs these late or skips them
+  workflow_dispatch:          # "Run workflow" button, and how each run restarts the next one
 
 permissions:
   contents: write             # to commit the leaderboard
+  actions: write              # to start the next run
 
 concurrency:
   group: league-scoring       # only one run at a time; the next one waits its turn
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   score:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,3 +37,9 @@ jobs:
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: bash league/loop.sh
+
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run score.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"

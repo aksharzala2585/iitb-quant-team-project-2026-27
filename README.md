@@ -1,5 +1,7 @@
 # IITB Quant League: competitor guide
 
+<!-- You read the source. Good instinct. Now do the same with the trades files: who trades right before the price moves? -->
+
 A 3-week trading competition in the style of IMC Prosperity. You write a Python bot that trades
 on market days nobody has seen. A live leaderboard ranks everyone by profit.
 
@@ -151,6 +153,9 @@ never saw. That's the ranking that counts. A bot tuned too tightly to day 1 can 
   past its limit, **every** order for that product in that timestamp is rejected.
   `backtest.py` warns you when this happens.
 * Leftover inventory at the end of a day is valued at the last mid price.
+* **Trades name the bot that took liquidity**, both in `trades_day_*.csv` and in `state.market_trades`.
+  A named buyer was buying, so it can only fill your sell orders; a named seller can only fill your buys.
+  Different bots behave differently, so it pays to study who trades when.
 
 ### Fair play
 * Your bot runs with no internet and no files, and only sees the current `TradingState`.

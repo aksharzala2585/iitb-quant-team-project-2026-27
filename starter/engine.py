@@ -10,6 +10,8 @@ Exchange simulator with Prosperity-style rules:
 * Whatever is left can then be filled by the market trades that happen in
   that same timestamp (bots arriving to trade). A resting buy at price P is
   filled by a market trade at price <= P, at YOUR price P (sells mirrored).
+  When a trade names its buyer, that bot was buying, so it can only fill
+  your sells; a named seller can only fill your buys.
 * Anything still unfilled is cancelled at the end of the timestamp.
 * Position limits: if all your buy orders (or all your sell orders) for a
   product could take you past the limit, EVERY order for that product in that
@@ -132,9 +134,10 @@ class Exchange:
             position=dict(self.position),
         )
 
-    def execute(self, ts: int, orders: Dict[str, List[Tuple[int, int]]]) -> List[Tuple[str, int, int]]:
-        """orders: {product: [(price, signed_qty), ...]}. Returns fills [(product, price, signed_qty)]."""
-        fills: List[Tuple[str, int, int]] = []
+    def execute(self, ts: int, orders: Dict[str, List[Tuple[int, int]]]) -> List[Tuple[str, int, int, str]]:
+        """orders: {product: [(price, signed_qty), ...]}.
+        Returns fills [(product, price, signed_qty, counterparty)]."""
+        fills: List[Tuple[str, int, int, str]] = []
         own_now: Dict[str, List[Trade]] = {p: [] for p in self.products}
         book = self.day.books.get(ts, {})
         mtrades_now = self.day.trades.get(ts, [])
@@ -170,15 +173,16 @@ class Exchange:
                         if take > 0:
                             lvl[1] -= take
                             remaining -= take
-                            fills.append((p, lvl[0], take))
+                            fills.append((p, lvl[0], take, ""))
                     for mt in mkt[p]:
                         if remaining == 0:
                             break
-                        if mt[1] > 0 and mt[0] <= price:
+                        # a named BUYER was taking liquidity: they never sell to you
+                        if mt[1] > 0 and mt[0] <= price and not mt[2]:
                             take = min(remaining, mt[1])
                             mt[1] -= take
                             remaining -= take
-                            fills.append((p, price, take))
+                            fills.append((p, price, take, mt[3]))
                 elif qty < 0:
                     remaining = -qty
                     for lvl in bids:
@@ -188,23 +192,24 @@ class Exchange:
                         if take > 0:
                             lvl[1] -= take
                             remaining -= take
-                            fills.append((p, lvl[0], -take))
+                            fills.append((p, lvl[0], -take, ""))
                     for mt in mkt[p]:
                         if remaining == 0:
                             break
-                        if mt[1] > 0 and mt[0] >= price:
+                        # a named SELLER was taking liquidity: they never buy from you
+                        if mt[1] > 0 and mt[0] >= price and not mt[3]:
                             take = min(remaining, mt[1])
                             mt[1] -= take
                             remaining -= take
-                            fills.append((p, price, -take))
+                            fills.append((p, price, -take, mt[2]))
 
-        for p, price, q in fills:
+        for p, price, q, other in fills:
             self.position[p] += q
             self.cash[p] -= price * q
             if q > 0:
-                own_now[p].append(Trade(p, price, q, "SUBMISSION", "", ts))
+                own_now[p].append(Trade(p, price, q, "SUBMISSION", other, ts))
             else:
-                own_now[p].append(Trade(p, price, -q, "", "SUBMISSION", ts))
+                own_now[p].append(Trade(p, price, -q, other, "SUBMISSION", ts))
 
         self.own_trades_prev = own_now
         self.market_trades_prev = {
