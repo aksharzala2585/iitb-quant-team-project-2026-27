@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27 20:56",
+ "updated": "2026-11-27 23:22",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -13,7 +13,21 @@
     "COPPER",
     "TEAK"
    ],
-   "rows": []
+   "rows": [
+    {
+     "member": "daksheshm",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-11-27 23:22",
+     "last_status": "ok",
+     "pnl": 18400.5,
+     "products": {
+      "COPPER": 9488.5,
+      "TEAK": 8912.0
+     },
+     "commit": "37795af"
+    }
+   ]
   }
  ]
 }
