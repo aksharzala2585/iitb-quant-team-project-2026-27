@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28 00:51",
+ "updated": "2026-11-28 00:58",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -14,6 +14,15 @@
     "TEAK"
    ],
    "rows": [
+    {
+     "member": "Organizer benchmark",
+     "benchmark": true,
+     "pnl": 37840.0,
+     "products": {
+      "COPPER": 27285.0,
+      "TEAK": 10555.0
+     }
+    },
     {
      "member": "TheRealReverseFlash",
      "submissions": 1,
