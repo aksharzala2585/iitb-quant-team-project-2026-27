@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27 23:22",
+ "updated": "2026-11-28 00:30",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -14,6 +14,19 @@
     "TEAK"
    ],
    "rows": [
+    {
+     "member": "TheRealReverseFlash",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-11-28 00:30",
+     "last_status": "ok",
+     "pnl": 31142.0,
+     "products": {
+      "COPPER": 17253.0,
+      "TEAK": 13889.0
+     },
+     "commit": "a6f6e18"
+    },
     {
      "member": "daksheshm",
      "submissions": 1,
