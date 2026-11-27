@@ -26,8 +26,8 @@ Each week also has a manual puzzle on a Google Form, worth 15% of that week's sc
 ## Step 1: Get the starter kit and data
 
 ```bash
-git clone https://github.com/aksharzala2585/iitb-quant-league.git
-cd iitb-quant-league
+git clone https://github.com/aksharzala2585/iitb-quant-team-project-2026-27.git
+cd iitb-quant-team-project-2026-27
 ```
 
 You now have:
@@ -101,7 +101,7 @@ The league uses its own copies.
 Every push is a submission:
 
 ```bash
-cp ~/path/to/iitb-quant-league/starter/trader.py ~/quant-bot/    # or edit it there directly
+cp ~/path/to/iitb-quant-team-project-2026-27/starter/trader.py ~/quant-bot/    # or edit it there directly
 cd ~/quant-bot
 git commit -am "better market making"
 git push
