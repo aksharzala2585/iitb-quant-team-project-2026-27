@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITB Quant League</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b22; --line: #262d36; --text: #e6e9ee; --muted: #8b95a3;
+    --accent: #4fd1a5; --neg: #ff7b72; --warn: #e3b341; --gold: #f2c94c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { background: var(--panel); border: 1px solid var(--line); color: var(--text);
+         padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+  .tab.on { border-color: var(--accent); color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+          margin-bottom: 14px; }
+  .head h2 { font-size: 19px; margin: 0; }
+  .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid; margin-left: 8px;
+           vertical-align: 2px; }
+  .live { color: var(--accent); border-color: var(--accent); }
+  .final { color: var(--gold); border-color: var(--gold); }
+  .upcoming { color: var(--muted); border-color: var(--muted); }
+  .meta { color: var(--muted); font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.l, th.l { text-align: left; }
+  td.rank { color: var(--muted); width: 36px; }
+  tr.top1 td.rank { color: var(--gold); font-weight: 700; }
+  td.main { font-weight: 650; }
+  .pos { color: var(--accent); } .neg { color: var(--neg); }
+  .warn { color: var(--warn); font-size: 12px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  code { background: #0b0e13; padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IITB Quant League</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="card"></div>
+  <p class="note">
+    Push your bot to your private <code id="repo">quant-bot</code> repo (with the organizer added as a
+    collaborator). New commits are usually scored within 1–2 minutes, up to <span id="perday">3</span> a day.
+    The live board is scored on hidden day 1. The final ranking uses hidden days 2 and 3 and appears when the week ends.
+    Your latest working commit is the one that counts.
+  </p>
+</div>
+<script>
+let data = null, current = null;
+const fmt = v => (v === undefined || v === null) ? "–" :
+  Math.round(v).toLocaleString("en-IN");
+const cls = v => v === undefined || v === null ? "" : (v >= 0 ? "pos" : "neg");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render() {
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  data.weeks.forEach(w => {
+    const b = document.createElement("button");
+    b.className = "tab" + (w.week === current ? " on" : "");
+    b.textContent = "Week " + w.week;
+    b.onclick = () => { current = w.week; render(); };
+    tabs.appendChild(b);
+  });
+  const w = data.weeks.find(x => x.week === current);
+  const card = document.getElementById("card");
+  if (!w) { card.innerHTML = '<div class="empty">No weeks yet.</div>'; return; }
+  const final = w.status === "final";
+  const label = {live: "Live", final: "Final", upcoming: "Upcoming"}[w.status];
+  let html = `<div class="head"><h2>${esc(w.title)}<span class="badge ${w.status}">${label}</span></h2>
+    <span class="meta">${esc(w.start)} → ${esc(w.end)} IST</span></div>`;
+  if (!w.rows.length) {
+    html += `<div class="empty">${w.status === "upcoming" ? "Starts " + esc(w.start) + " IST." : "No submissions yet."}</div>`;
+    card.innerHTML = html; return;
+  }
+  const prods = w.products;
+  const key = final ? "final_pnl" : "pnl", pkey = final ? "final_products" : "products";
+  html += `<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Member</th>
+    <th>${final ? "Final PnL" : "PnL (day 1)"}</th>${final ? "<th>Day 1 PnL</th>" : ""}
+    ${prods.map(p => `<th>${esc(p)}</th>`).join("")}<th>Subs</th><th class="l">Last scored</th></tr></thead><tbody>`;
+  let rank = 0;
+  w.rows.forEach(r => {
+    const has = r[key] !== undefined && r[key] !== null;
+    if (has) rank++;
+    let status = "";
+    if (r.last_status && r.last_status !== "ok") status = `<div class="warn">last commit: ${esc(r.last_status)}</div>`;
+    else if (r.errors) status = `<div class="warn">${r.errors >= 5 ? "5+" : r.errors} exception(s) in run()</div>`;
+    html += `<tr class="${has && rank === 1 ? "top1" : ""}"><td class="l rank">${has ? rank : ""}</td>
+      <td class="l">${esc(r.member)}${status}</td>
+      <td class="main ${cls(r[key])}">${fmt(r[key])}</td>
+      ${final ? `<td class="${cls(r.pnl)}">${fmt(r.pnl)}</td>` : ""}
+      ${prods.map(p => { const v = r[pkey] ? r[pkey][p] : null; return `<td class="${cls(v)}">${fmt(v)}</td>`; }).join("")}
+      <td>${r.submissions}</td><td class="l meta">${esc(r.last_submission || "")}${r.commit ? " · " + esc(r.commit) : ""}</td></tr>`;
+  });
+  html += "</tbody></table></div>";
+  card.innerHTML = html;
+}
+
+async function load() {
+  try {
+    const res = await fetch("leaderboard.json?t=" + Date.now());
+    data = await res.json();
+  } catch (e) {
+    document.getElementById("sub").textContent = "Leaderboard not published yet.";
+    return;
+  }
+  document.getElementById("sub").textContent = "Last update " + data.updated + " IST · refreshes every minute";
+  document.getElementById("repo").textContent = data.repo_name;
+  document.getElementById("perday").textContent = data.submissions_per_day;
+  if (current === null) {
+    const live = data.weeks.filter(w => w.status === "live");
+    const fin = data.weeks.filter(w => w.status === "final");
+    current = (live[0] || fin[fin.length - 1] || data.weeks[0] || {}).week ?? null;
+  }
+  render();
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+name: Score bots
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # starts a run every 5 min; each run keeps checking every minute (see league/loop.sh)
+  workflow_dispatch:          # "Run workflow" button for a manual start
+
+permissions:
+  contents: write             # to commit the leaderboard
+
+concurrency:
+  group: league-scoring       # only one run at a time; the next one waits its turn
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # bots must never see a git token
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install allowed libraries
+        run: pip install --quiet numpy pandas
+
+      - name: Score and publish (loops for poll_minutes)
+        env:
+          LEAGUE_KEY: ${{ secrets.LEAGUE_KEY }}
+          LEAGUE_PAT: ${{ secrets.LEAGUE_PAT }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: bash league/loop.sh
