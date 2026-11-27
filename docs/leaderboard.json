@@ -1,0 +1,19 @@
+{
+ "updated": "2026-11-27 20:49",
+ "repo_name": "quant-bot",
+ "submissions_per_day": 3,
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Week 1: Market making",
+   "start": "2026-11-28 00:00",
+   "end": "2026-12-04 23:59",
+   "status": "upcoming",
+   "products": [
+    "COPPER",
+    "TEAK"
+   ],
+   "rows": []
+  }
+ ]
+}
