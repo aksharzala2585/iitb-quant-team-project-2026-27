@@ -1,0 +1,46 @@
+{
+ "updated": "2026-11-28 00:51",
+ "repo_name": "quant-bot",
+ "submissions_per_day": 5,
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Week 1: Market making",
+   "start": "2026-11-28 00:00",
+   "end": "2026-12-04 23:59",
+   "status": "live",
+   "products": [
+    "COPPER",
+    "TEAK"
+   ],
+   "rows": [
+    {
+     "member": "TheRealReverseFlash",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-11-28 00:51",
+     "last_status": "ok",
+     "pnl": 31769.0,
+     "products": {
+      "COPPER": 26513.0,
+      "TEAK": 5256.0
+     },
+     "commit": "a6f6e18"
+    },
+    {
+     "member": "daksheshm",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-11-28 00:51",
+     "last_status": "ok",
+     "pnl": 15448.5,
+     "products": {
+      "COPPER": 8757.0,
+      "TEAK": 6691.5
+     },
+     "commit": "37795af"
+    }
+   ]
+  }
+ ]
+}
