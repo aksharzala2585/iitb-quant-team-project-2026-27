@@ -319,6 +319,14 @@ def build_public(cfg, state, now):
                     row["final_pnl"] = best["score"]["private"]["pnl"]
                     row["final_products"] = best["score"]["private"]["products"]
             rows.append(row)
+        bench = ws.get("benchmark", {}).get("score")
+        if bench:
+            row = {"member": cfg.get("benchmark_name", "Organizer benchmark"), "benchmark": True,
+                   "pnl": bench["public"]["pnl"], "products": bench["public"]["products"]}
+            if status == "final":
+                row["final_pnl"] = bench["private"]["pnl"]
+                row["final_products"] = bench["private"]["products"]
+            rows.append(row)
         key = "final_pnl" if status == "final" else "pnl"
         rows.sort(key=lambda r: r.get(key, float("-inf")), reverse=True)
         weeks.append({"week": w["week"], "title": w.get("title", f"Week {w['week']}"),
@@ -377,6 +385,25 @@ def main():
                 log(f"accepted {accepted} new invite(s)")
             subs = gh.latest_commits(cfg["bot_repo_name"])
         log(f"week {wkey}: {len(subs)} member repo(s) found")
+
+        # benchmark (organizer's encrypted reference bot), scored once per version
+        bench_enc = os.path.join(LEAGUE, "benchmark.py.enc")
+        if os.path.exists(bench_enc):
+            with open(bench_enc, "rb") as f:
+                bench_sha = hashlib.sha1(f.read()).hexdigest()
+            if ws.get("benchmark", {}).get("sha") != bench_sha:
+                bdir = os.path.join(tmp, "bench_src")
+                os.makedirs(bdir, exist_ok=True)
+                openssl("d", bench_enc, os.path.join(bdir, "trader.py"))
+                bhidden = decrypt_hidden(w["week"], tmp)
+                bmeta, bdays = engine.load_round(bhidden)
+                orders, status, cleanup = run_bot(bdir, bhidden, cfg["time_limit_seconds"],
+                                                  sandbox=not args.no_sandbox)
+                score = score_orders(orders, bmeta, bdays) if orders and status.get("ok") else None
+                cleanup()
+                ws["benchmark"] = {"sha": bench_sha, "score": score, "status": status}
+                changed = True
+                log(f"  scored benchmark: {'ok' if score else 'failed'}")
 
         # 2. pick new commits within the daily limit
         todo = []

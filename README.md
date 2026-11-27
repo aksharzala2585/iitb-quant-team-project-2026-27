@@ -128,6 +128,7 @@ Your bot is usually scored **1–2 minutes** after you push. Refresh the leaderb
 | `last commit: time limit (600s)` | Your bot is too slow (10 minutes for all 3 days) |
 | `last commit: crashed` | The run died. Usually it ran out of memory or called `exit()` |
 | `N exception(s) in run()` | `run()` raised errors on some timestamps. Those timestamps sent no orders |
+| 🎯 Organizer benchmark | The organizer's own bot, scored the same way. It isn't ranked; it's there to beat |
 | Your name isn't there | No push yet, or the organizer isn't a collaborator on your `quant-bot` repo |
 
 When the week ends, the board switches to **Final**: the ranking on hidden days 2 and 3, which you

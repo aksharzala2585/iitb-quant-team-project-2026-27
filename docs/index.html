@@ -37,6 +37,9 @@
   td.rank { color: var(--muted); width: 36px; }
   tr.top1 td.rank { color: var(--gold); font-weight: 700; }
   td.main { font-weight: 650; }
+  tr.bench td { background: rgba(242, 201, 76, .08); }
+  tr.bench td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+  .benchtag { color: var(--gold); font-size: 12px; margin-left: 6px; }
   .pos { color: var(--accent); } .neg { color: var(--neg); }
   .warn { color: var(--warn); font-size: 12px; }
   .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
@@ -93,6 +96,15 @@ function render() {
   let rank = 0;
   w.rows.forEach(r => {
     const has = r[key] !== undefined && r[key] !== null;
+    if (r.benchmark) {
+      html += `<tr class="bench"><td class="l rank">🎯</td>
+        <td class="l"><b>${esc(r.member)}</b><span class="benchtag">beat this</span></td>
+        <td class="main ${cls(r[key])}">${fmt(r[key])}</td>
+        ${final ? `<td class="${cls(r.pnl)}">${fmt(r.pnl)}</td>` : ""}
+        ${prods.map(p => { const v = r[pkey] ? r[pkey][p] : null; return `<td class="${cls(v)}">${fmt(v)}</td>`; }).join("")}
+        <td></td><td class="l meta"></td></tr>`;
+      return;
+    }
     if (has) rank++;
     let status = "";
     if (r.last_status && r.last_status !== "ok") status = `<div class="warn">last commit: ${esc(r.last_status)}</div>`;
