@@ -109,7 +109,7 @@ git push
 
 Your bot is usually scored **1–2 minutes** after you push. Refresh the leaderboard to see it.
 
-* At most **3 commits a day** are scored (days in IST). If you push more, your newest commit is
+* At most **5 commits a day** are scored (days in IST). If you push more, your newest commit is
   scored the next day.
 * Only your **latest** commit is scored. If you push 3 times in one minute, only the last one counts.
 * Your **latest successful** submission is what's on the board. A broken push doesn't wipe your
