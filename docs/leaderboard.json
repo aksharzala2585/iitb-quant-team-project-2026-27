@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28 09:00",
+ "updated": "2026-11-28 13:19",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -48,6 +48,19 @@
       "TEAK": 11814.0
      },
      "commit": "37795af"
+    },
+    {
+     "member": "TanavGupta",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-11-28 13:19",
+     "last_status": "ok",
+     "pnl": -468.0,
+     "products": {
+      "COPPER": -7735.0,
+      "TEAK": 7267.0
+     },
+     "commit": "3cb6d03"
     }
    ]
   }
