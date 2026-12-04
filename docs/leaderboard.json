@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 17:29",
+ "updated": "2026-12-04 18:23",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -41,6 +41,19 @@
      "commit": "0b88ffc"
     },
     {
+     "member": "preritadvani",
+     "submissions": 7,
+     "errors": 0,
+     "last_submission": "2026-12-04 18:23",
+     "last_status": "ok",
+     "pnl": 57161.0,
+     "products": {
+      "COPPER": 41952.5,
+      "TEAK": 15208.5
+     },
+     "commit": "bff1a38"
+    },
+    {
      "member": "Organizer benchmark",
      "benchmark": true,
      "pnl": 56886.5,
@@ -48,19 +61,6 @@
       "COPPER": 41394.5,
       "TEAK": 15492.0
      }
-    },
-    {
-     "member": "preritadvani",
-     "submissions": 6,
-     "errors": 0,
-     "last_submission": "2026-12-04 12:39",
-     "last_status": "ok",
-     "pnl": 55957.5,
-     "products": {
-      "COPPER": 40749.0,
-      "TEAK": 15208.5
-     },
-     "commit": "60be222"
     },
     {
      "member": "shiventoshniwal",
