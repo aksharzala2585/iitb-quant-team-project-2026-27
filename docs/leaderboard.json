@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 14:53",
+ "updated": "2026-12-05 16:24",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -89,6 +89,19 @@
      "commit": "32eeaa9"
     },
     {
+     "member": "svschakri",
+     "submissions": 3,
+     "errors": 0,
+     "last_submission": "2026-12-05 16:24",
+     "last_status": "ok",
+     "pnl": 27603.5,
+     "products": {
+      "COPPER": 15104.5,
+      "TEAK": 12499.0
+     },
+     "commit": "62bcfa2"
+    },
+    {
      "member": "TheRealReverseFlash",
      "submissions": 1,
      "errors": 0,
@@ -100,19 +113,6 @@
       "TEAK": 5151.0
      },
      "commit": "a6f6e18"
-    },
-    {
-     "member": "svschakri",
-     "submissions": 2,
-     "errors": 0,
-     "last_submission": "2026-12-05 14:53",
-     "last_status": "ok",
-     "pnl": 16067.0,
-     "products": {
-      "COPPER": 15157.0,
-      "TEAK": 910.0
-     },
-     "commit": "7f3a635"
     },
     {
      "member": "daksheshm",
