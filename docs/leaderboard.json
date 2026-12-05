@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 13:08",
+ "updated": "2026-12-05 14:53",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -102,6 +102,19 @@
      "commit": "a6f6e18"
     },
     {
+     "member": "svschakri",
+     "submissions": 2,
+     "errors": 0,
+     "last_submission": "2026-12-05 14:53",
+     "last_status": "ok",
+     "pnl": 16067.0,
+     "products": {
+      "COPPER": 15157.0,
+      "TEAK": 910.0
+     },
+     "commit": "7f3a635"
+    },
+    {
      "member": "daksheshm",
      "submissions": 1,
      "errors": 0,
@@ -113,19 +126,6 @@
       "TEAK": 11814.0
      },
      "commit": "37795af"
-    },
-    {
-     "member": "svschakri",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-02 16:56",
-     "last_status": "ok",
-     "pnl": 8035.0,
-     "products": {
-      "COPPER": 3503.5,
-      "TEAK": 4531.5
-     },
-     "commit": "4b529bf"
     }
    ]
   }
