@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 01:39",
+ "updated": "2026-12-05 13:08",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -7,7 +7,7 @@
    "week": 1,
    "title": "Week 1: Market making",
    "start": "2026-11-28 09:00",
-   "end": "2026-12-05 23:59",
+   "end": "2026-12-07 23:59",
    "status": "live",
    "products": [
     "COPPER",
