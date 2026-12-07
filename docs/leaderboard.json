@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 23:45",
+ "updated": "2026-12-07 23:59",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -8,7 +8,7 @@
    "title": "Week 1: Market making",
    "start": "2026-11-28 09:00",
    "end": "2026-12-07 23:59",
-   "status": "live",
+   "status": "final",
    "products": [
     "COPPER",
     "TEAK"
@@ -21,6 +21,65 @@
      "products": {
       "COPPER": 48293.5,
       "TEAK": 18736.0
+     },
+     "final_pnl": 136944.5,
+     "final_products": {
+      "COPPER": 98479.0,
+      "TEAK": 38465.5
+     }
+    },
+    {
+     "member": "svschakri",
+     "submissions": 6,
+     "errors": 0,
+     "last_submission": "2026-12-07 19:20",
+     "last_status": "ok",
+     "pnl": 62349.0,
+     "products": {
+      "COPPER": 44653.5,
+      "TEAK": 17695.5
+     },
+     "commit": "acf37e1",
+     "final_pnl": 131788.0,
+     "final_products": {
+      "COPPER": 93878.0,
+      "TEAK": 37910.0
+     }
+    },
+    {
+     "member": "medhansh",
+     "submissions": 9,
+     "errors": 0,
+     "last_submission": "2026-12-07 21:47",
+     "last_status": "ok",
+     "pnl": 62410.0,
+     "products": {
+      "COPPER": 45266.0,
+      "TEAK": 17144.0
+     },
+     "commit": "9a0383b",
+     "final_pnl": 128488.0,
+     "final_products": {
+      "COPPER": 92409.0,
+      "TEAK": 36079.0
+     }
+    },
+    {
+     "member": "Dhruv271007",
+     "submissions": 4,
+     "errors": 0,
+     "last_submission": "2026-12-07 23:45",
+     "last_status": "ok",
+     "pnl": 61569.0,
+     "products": {
+      "COPPER": 43852.0,
+      "TEAK": 17717.0
+     },
+     "commit": "6ddb135",
+     "final_pnl": 127015.5,
+     "final_products": {
+      "COPPER": 88994.0,
+      "TEAK": 38021.5
      }
     },
     {
@@ -34,59 +93,12 @@
       "COPPER": 44842.5,
       "TEAK": 17884.0
      },
-     "commit": "ea7c421"
-    },
-    {
-     "member": "medhansh",
-     "submissions": 9,
-     "errors": 0,
-     "last_submission": "2026-12-07 21:47",
-     "last_status": "ok",
-     "pnl": 62410.0,
-     "products": {
-      "COPPER": 45266.0,
-      "TEAK": 17144.0
-     },
-     "commit": "9a0383b"
-    },
-    {
-     "member": "svschakri",
-     "submissions": 6,
-     "errors": 0,
-     "last_submission": "2026-12-07 19:20",
-     "last_status": "ok",
-     "pnl": 62349.0,
-     "products": {
-      "COPPER": 44653.5,
-      "TEAK": 17695.5
-     },
-     "commit": "acf37e1"
-    },
-    {
-     "member": "preritadvani",
-     "submissions": 10,
-     "errors": 0,
-     "last_submission": "2026-12-07 15:50",
-     "last_status": "ok",
-     "pnl": 61942.5,
-     "products": {
-      "COPPER": 44279.0,
-      "TEAK": 17663.5
-     },
-     "commit": "a255c11"
-    },
-    {
-     "member": "Dhruv271007",
-     "submissions": 4,
-     "errors": 0,
-     "last_submission": "2026-12-07 23:45",
-     "last_status": "ok",
-     "pnl": 61569.0,
-     "products": {
-      "COPPER": 43852.0,
-      "TEAK": 17717.0
-     },
-     "commit": "6ddb135"
+     "commit": "ea7c421",
+     "final_pnl": 126807.5,
+     "final_products": {
+      "COPPER": 89987.0,
+      "TEAK": 36820.5
+     }
     },
     {
      "member": "25b1095",
@@ -99,7 +111,30 @@
       "COPPER": 43983.0,
       "TEAK": 16644.0
      },
-     "commit": "bf7a91e"
+     "commit": "bf7a91e",
+     "final_pnl": 126435.5,
+     "final_products": {
+      "COPPER": 91023.0,
+      "TEAK": 35412.5
+     }
+    },
+    {
+     "member": "preritadvani",
+     "submissions": 10,
+     "errors": 0,
+     "last_submission": "2026-12-07 15:50",
+     "last_status": "ok",
+     "pnl": 61942.5,
+     "products": {
+      "COPPER": 44279.0,
+      "TEAK": 17663.5
+     },
+     "commit": "a255c11",
+     "final_pnl": 126029.0,
+     "final_products": {
+      "COPPER": 92900.0,
+      "TEAK": 33129.0
+     }
     },
     {
      "member": "jaisheth0",
@@ -112,7 +147,12 @@
       "COPPER": 42417.0,
       "TEAK": 17689.5
      },
-     "commit": "8087528"
+     "commit": "8087528",
+     "final_pnl": 121009.5,
+     "final_products": {
+      "COPPER": 82322.0,
+      "TEAK": 38687.5
+     }
     },
     {
      "member": "clanmanviv",
@@ -125,7 +165,12 @@
       "COPPER": 41585.0,
       "TEAK": 17623.0
      },
-     "commit": "35663be"
+     "commit": "35663be",
+     "final_pnl": 119145.0,
+     "final_products": {
+      "COPPER": 84733.0,
+      "TEAK": 34412.0
+     }
     },
     {
      "member": "shiventoshniwal",
@@ -138,7 +183,12 @@
       "COPPER": 31921.0,
       "TEAK": 14590.0
      },
-     "commit": "c68ab1f"
+     "commit": "c68ab1f",
+     "final_pnl": 88387.0,
+     "final_products": {
+      "COPPER": 63990.0,
+      "TEAK": 24397.0
+     }
     },
     {
      "member": "TheRealReverseFlash",
@@ -151,7 +201,12 @@
       "COPPER": 19271.0,
       "TEAK": 5151.0
      },
-     "commit": "a6f6e18"
+     "commit": "a6f6e18",
+     "final_pnl": 50378.0,
+     "final_products": {
+      "COPPER": 39156.0,
+      "TEAK": 11222.0
+     }
     },
     {
      "member": "daksheshm",
@@ -164,7 +219,12 @@
       "COPPER": 2536.5,
       "TEAK": 11814.0
      },
-     "commit": "37795af"
+     "commit": "37795af",
+     "final_pnl": 22305.0,
+     "final_products": {
+      "COPPER": 4222.0,
+      "TEAK": 18083.0
+     }
     }
    ]
   }
