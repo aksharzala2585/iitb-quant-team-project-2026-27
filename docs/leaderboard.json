@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 18:00",
+ "updated": "2026-12-08 18:03",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -313,21 +313,6 @@
      "commit": "bf7a91e"
     },
     {
-     "member": "clanmanviv",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-08 18:00",
-     "last_status": "ok",
-     "pnl": 0.0,
-     "products": {
-      "DATES": 0.0,
-      "FIGS": 0.0,
-      "HAMPER": 0.0,
-      "SAFFRON": 0.0
-     },
-     "commit": "35663be"
-    },
-    {
      "member": "Dhruv271007",
      "submissions": 1,
      "errors": 5,
@@ -341,6 +326,36 @@
       "SAFFRON": 0.0
      },
      "commit": "6ddb135"
+    },
+    {
+     "member": "TanavGupta",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "ea7c421"
+    },
+    {
+     "member": "clanmanviv",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "35663be"
     },
     {
      "member": "medhansh",
@@ -386,21 +401,6 @@
       "SAFFRON": 0.0
      },
      "commit": "acf37e1"
-    },
-    {
-     "member": "TanavGupta",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-08 18:00",
-     "last_status": "ok",
-     "pnl": 0.0,
-     "products": {
-      "DATES": 0.0,
-      "FIGS": 0.0,
-      "HAMPER": 0.0,
-      "SAFFRON": 0.0
-     },
-     "commit": "ea7c421"
     },
     {
      "member": "preritadvani",
