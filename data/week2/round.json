@@ -1,0 +1,14 @@
+{
+  "week": 2,
+  "days": [
+    -2,
+    -1,
+    0
+  ],
+  "limits": {
+    "SAFFRON": 50,
+    "HAMPER": 60,
+    "DATES": 180,
+    "FIGS": 120
+  }
+}

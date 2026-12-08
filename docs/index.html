@@ -45,6 +45,11 @@
   .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
   .empty { color: var(--muted); padding: 30px 0; text-align: center; }
   code { background: #0b0e13; padding: 1px 6px; border-radius: 5px; }
+  .sec { margin-top: 26px; }
+  .sec h3 { font-size: 16px; margin: 0 0 4px; }
+  .sec p { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.6fr); gap: 18px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -61,7 +66,7 @@
   </p>
 </div>
 <script>
-let data = null, current = null;
+let data = null, current = null, manual = null;
 const fmt = v => (v === undefined || v === null) ? "–" :
   Math.round(v).toLocaleString("en-IN");
 const cls = v => v === undefined || v === null ? "" : (v >= 0 ? "pos" : "neg");
@@ -77,8 +82,16 @@ function render() {
     b.onclick = () => { current = w.week; render(); };
     tabs.appendChild(b);
   });
-  const w = data.weeks.find(x => x.week === current);
+  if (data.weeks.some(w => w.status === "final")) {
+    const b = document.createElement("button");
+    b.className = "tab" + (current === "overall" ? " on" : "");
+    b.textContent = "Overall";
+    b.onclick = () => { current = "overall"; render(); };
+    tabs.appendChild(b);
+  }
   const card = document.getElementById("card");
+  if (current === "overall") { card.innerHTML = overallHtml(); return; }
+  const w = data.weeks.find(x => x.week === current);
   if (!w) { card.innerHTML = '<div class="empty">No weeks yet.</div>'; return; }
   const final = w.status === "final";
   const label = {live: "Live", final: "Final", upcoming: "Upcoming"}[w.status];
@@ -86,6 +99,7 @@ function render() {
     <span class="meta">${esc(w.start)} → ${esc(w.end)} IST</span></div>`;
   if (!w.rows.length) {
     html += `<div class="empty">${w.status === "upcoming" ? "Starts " + esc(w.start) + " IST." : "No submissions yet."}</div>`;
+    html += manualHtml(w) + weekScoreHtml(w);
     card.innerHTML = html; return;
   }
   const prods = w.products;
@@ -117,7 +131,96 @@ function render() {
       <td>${r.submissions}</td><td class="l meta">${esc(r.last_submission || "")}${r.commit ? " · " + esc(r.commit) : ""}</td></tr>`;
   });
   html += "</tbody></table></div>";
+  html += weekScoreHtml(w) + manualHtml(w);
   card.innerHTML = html;
+}
+
+// ---- manual challenge + week score -----------------------------------------
+const norm = s => String(s || "").trim().toLowerCase();
+function manualFor(w) { return manual && manual.weeks ? manual.weeks[String(w.week)] : null; }
+
+function weekScores(w) {
+  // 85 x (final PnL / best member's final PnL, 0 if negative) + manual points out of 15
+  if (w.status !== "final") return null;
+  const m = manualFor(w);
+  const members = w.rows.filter(r => !r.benchmark);
+  const best = Math.max(0, ...members.map(r => r.final_pnl || 0));
+  const man = {};
+  if (m) m.results.forEach(r => { man[norm(r.member)] = r; });
+  const names = new Map();
+  members.forEach(r => names.set(norm(r.member), r.member));
+  if (m) m.results.forEach(r => { if (!names.has(norm(r.member))) names.set(norm(r.member), r.member); });
+  const out = [];
+  names.forEach((display, k) => {
+    const row = members.find(r => norm(r.member) === k);
+    const pnl = row ? row.final_pnl : null;
+    const algo = best > 0 && pnl ? 85 * Math.max(0, pnl) / best : 0;
+    const mp = man[k] ? man[k].points : 0;
+    out.push({member: display, pnl, algo, manual: mp, total: algo + mp, manualDone: !!man[k]});
+  });
+  out.sort((a, b) => b.total - a.total);
+  return {rows: out, hasManual: !!m};
+}
+
+function weekScoreHtml(w) {
+  const ws = weekScores(w);
+  if (!ws || !ws.rows.length) return "";
+  let h = `<div class="sec"><h3>Week ${w.week} standings</h3>
+    <p>Week score = 85 × your final PnL ÷ the best member's final PnL, plus the manual challenge (out of 15).
+    ${ws.hasManual ? "" : "Manual results are not in yet."}</p>
+    <div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Member</th><th>Final PnL</th>
+    <th>Algo /85</th><th>Manual /15</th><th>Week score /100</th></tr></thead><tbody>`;
+  ws.rows.forEach((r, i) => {
+    h += `<tr class="${i === 0 ? "top1" : ""}"><td class="l rank">${i + 1}</td><td class="l">${esc(r.member)}</td>
+      <td class="${cls(r.pnl)}">${fmt(r.pnl)}</td><td>${r.algo.toFixed(1)}</td>
+      <td>${ws.hasManual ? (r.manualDone ? r.manual.toFixed(1) : "0.0") : "–"}</td>
+      <td class="main">${r.total.toFixed(1)}</td></tr>`;
+  });
+  return h + "</tbody></table></div></div>";
+}
+
+function manualHtml(w) {
+  const m = manualFor(w);
+  if (!m) return "";
+  let h = `<div class="sec"><h3>Manual challenge: ${esc(m.title)}</h3>
+    <p>${esc(m.note || "")}</p><div class="grid2"><div class="scroll"><table><thead><tr>
+    <th class="l">Crate</th><th>×</th><th>Divers</th><th>Members</th><th>Pays</th></tr></thead><tbody>`;
+  (m.crates || []).forEach(c => {
+    h += `<tr><td class="l"><b>${esc(c.crate)}</b></td><td>${c.multiplier}</td><td>${c.divers}</td>
+      <td>${c.members}</td><td>${fmt(c.payout)}</td></tr>`;
+  });
+  h += `</tbody></table></div><div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Member</th>
+    <th class="l">Crates</th><th>Profit</th><th>Points /15</th></tr></thead><tbody>`;
+  m.results.forEach((r, i) => {
+    h += `<tr class="${i === 0 ? "top1" : ""}"><td class="l rank">${i + 1}</td><td class="l">${esc(r.member)}</td>
+      <td class="l">${esc(r.picks)}</td><td class="${cls(r.profit)}">${fmt(r.profit)}</td>
+      <td class="main">${r.points.toFixed(1)}</td></tr>`;
+  });
+  return h + "</tbody></table></div></div></div>";
+}
+
+function overallHtml() {
+  const fin = data.weeks.filter(w => w.status === "final");
+  const tot = new Map();
+  fin.forEach(w => {
+    const ws = weekScores(w);
+    (ws ? ws.rows : []).forEach(r => {
+      const k = norm(r.member);
+      const e = tot.get(k) || {member: r.member, weeks: {}, total: 0};
+      e.weeks[w.week] = r.total; e.total += r.total; tot.set(k, e);
+    });
+  });
+  const rows = [...tot.values()].sort((a, b) => b.total - a.total);
+  let h = `<div class="head"><h2>Overall standings</h2><span class="meta">Sum of week scores, finished weeks only</span></div>`;
+  if (!rows.length) return h + `<div class="empty">No finished weeks yet.</div>`;
+  h += `<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Member</th>
+    ${fin.map(w => `<th>Week ${w.week}</th>`).join("")}<th>Total</th></tr></thead><tbody>`;
+  rows.forEach((r, i) => {
+    h += `<tr class="${i === 0 ? "top1" : ""}"><td class="l rank">${i + 1}</td><td class="l">${esc(r.member)}</td>
+      ${fin.map(w => `<td>${r.weeks[w.week] !== undefined ? r.weeks[w.week].toFixed(1) : "–"}</td>`).join("")}
+      <td class="main">${r.total.toFixed(1)}</td></tr>`;
+  });
+  return h + "</tbody></table></div>";
 }
 
 async function load() {
@@ -128,6 +231,10 @@ async function load() {
     document.getElementById("sub").textContent = "Leaderboard not published yet.";
     return;
   }
+  try {
+    const mr = await fetch("manual.json?t=" + Date.now());
+    manual = mr.ok ? await mr.json() : null;
+  } catch (e) { manual = null; }
   document.getElementById("sub").textContent = "Board last changed " + data.updated + " IST · new pushes are checked every minute";
   document.getElementById("repo").textContent = data.repo_name;
   document.getElementById("perday").textContent = data.submissions_per_day;
