@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 17:33",
+ "updated": "2026-12-08 18:00",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -233,14 +233,191 @@
    "title": "Week 2: Mean reversion and baskets",
    "start": "2026-12-08 18:00",
    "end": "2026-12-14 23:59",
-   "status": "upcoming",
+   "status": "live",
    "products": [
     "DATES",
     "FIGS",
     "HAMPER",
     "SAFFRON"
    ],
-   "rows": []
+   "rows": [
+    {
+     "member": "Organizer benchmark",
+     "benchmark": true,
+     "pnl": 92397.0,
+     "products": {
+      "DATES": 12367.0,
+      "FIGS": 13916.0,
+      "HAMPER": 34483.0,
+      "SAFFRON": 31631.0
+     }
+    },
+    {
+     "member": "TheRealReverseFlash",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 64819.0,
+     "products": {
+      "DATES": 10964.0,
+      "FIGS": 10273.0,
+      "HAMPER": 29101.5,
+      "SAFFRON": 14480.5
+     },
+     "commit": "a6f6e18"
+    },
+    {
+     "member": "jaisheth0",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 57963.5,
+     "products": {
+      "DATES": 10439.5,
+      "FIGS": 6113.5,
+      "HAMPER": 28630.5,
+      "SAFFRON": 12780.0
+     },
+     "commit": "8087528"
+    },
+    {
+     "member": "daksheshm",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 31837.5,
+     "products": {
+      "DATES": 5602.0,
+      "FIGS": 4084.0,
+      "HAMPER": 18535.5,
+      "SAFFRON": 3616.0
+     },
+     "commit": "37795af"
+    },
+    {
+     "member": "25b1095",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "bf7a91e"
+    },
+    {
+     "member": "clanmanviv",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "35663be"
+    },
+    {
+     "member": "Dhruv271007",
+     "submissions": 1,
+     "errors": 5,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "6ddb135"
+    },
+    {
+     "member": "medhansh",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "9a0383b"
+    },
+    {
+     "member": "shiventoshniwal",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "c68ab1f"
+    },
+    {
+     "member": "svschakri",
+     "submissions": 1,
+     "errors": 5,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "acf37e1"
+    },
+    {
+     "member": "TanavGupta",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": 0.0,
+     "products": {
+      "DATES": 0.0,
+      "FIGS": 0.0,
+      "HAMPER": 0.0,
+      "SAFFRON": 0.0
+     },
+     "commit": "ea7c421"
+    },
+    {
+     "member": "preritadvani",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-08 18:00",
+     "last_status": "ok",
+     "pnl": -133056.0,
+     "products": {
+      "DATES": -41113.0,
+      "FIGS": -109467.0,
+      "HAMPER": 12769.0,
+      "SAFFRON": 4755.0
+     },
+     "commit": "a255c11"
+    }
+   ]
   }
  ]
 }
