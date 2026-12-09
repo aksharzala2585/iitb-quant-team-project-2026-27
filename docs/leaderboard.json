@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 18:03",
+ "updated": "2026-12-09 15:33",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -242,6 +242,21 @@
    ],
    "rows": [
     {
+     "member": "preritadvani",
+     "submissions": 2,
+     "errors": 0,
+     "last_submission": "2026-12-09 15:33",
+     "last_status": "ok",
+     "pnl": 112064.5,
+     "products": {
+      "DATES": 14140.0,
+      "FIGS": 12994.0,
+      "HAMPER": 49770.0,
+      "SAFFRON": 35160.5
+     },
+     "commit": "7e34a08"
+    },
+    {
      "member": "Organizer benchmark",
      "benchmark": true,
      "pnl": 92397.0,
@@ -401,21 +416,6 @@
       "SAFFRON": 0.0
      },
      "commit": "acf37e1"
-    },
-    {
-     "member": "preritadvani",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-08 18:00",
-     "last_status": "ok",
-     "pnl": -133056.0,
-     "products": {
-      "DATES": -41113.0,
-      "FIGS": -109467.0,
-      "HAMPER": 12769.0,
-      "SAFFRON": 4755.0
-     },
-     "commit": "a255c11"
     }
    ]
   }
