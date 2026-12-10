@@ -2,7 +2,7 @@
   "weeks": {
     "1": {
       "title": "The Shipwreck Crates",
-      "note": "8 members took part. Each crate's treasure was split between its local divers and every member who opened it; a second crate cost 50,000.",
+      "note": "9 members took part. Each crate's treasure was split between its local divers and every member who opened it; a second crate cost 50,000.",
       "crates": [
         {
           "crate": "A",
@@ -36,8 +36,8 @@
           "crate": "E",
           "multiplier": 50,
           "divers": 7,
-          "members": 0,
-          "payout": 71429
+          "members": 1,
+          "payout": 62500
         },
         {
           "crate": "F",
@@ -49,52 +49,58 @@
       ],
       "results": [
         {
+          "member": "jaisheth0",
+          "picks": "E",
+          "profit": 62500,
+          "points": 15.0
+        },
+        {
           "member": "TanavGupta",
           "picks": "A",
           "profit": 60000,
-          "points": 15.0
+          "points": 14.4
         },
         {
           "member": "clanmanviv",
           "picks": "B + A",
           "profit": 43333,
-          "points": 10.83
+          "points": 10.4
         },
         {
           "member": "preritadvani",
           "picks": "F",
           "profit": 42000,
-          "points": 10.5
+          "points": 10.08
         },
         {
           "member": "25b1095",
           "picks": "B",
           "profit": 33333,
-          "points": 8.33
+          "points": 8.0
         },
         {
           "member": "medhansh",
           "picks": "B",
           "profit": 33333,
-          "points": 8.33
+          "points": 8.0
         },
         {
           "member": "shiventoshniwal",
           "picks": "B",
           "profit": 33333,
-          "points": 8.33
+          "points": 8.0
         },
         {
           "member": "svschakri",
           "picks": "B + F",
           "profit": 25333,
-          "points": 6.33
+          "points": 6.08
         },
         {
           "member": "Dhruv271007",
           "picks": "F + B",
           "profit": 25333,
-          "points": 6.33
+          "points": 6.08
         }
       ]
     }
