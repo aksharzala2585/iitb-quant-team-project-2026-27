@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 19:54",
+ "updated": "2026-12-13 14:40",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -299,18 +299,18 @@
     },
     {
      "member": "TanavGupta",
-     "submissions": 4,
+     "submissions": 5,
      "errors": 0,
-     "last_submission": "2026-12-11 20:15",
+     "last_submission": "2026-12-13 14:40",
      "last_status": "ok",
-     "pnl": 86186.0,
+     "pnl": 104211.5,
      "products": {
-      "DATES": 11878.0,
-      "FIGS": 11333.5,
-      "HAMPER": 44628.5,
-      "SAFFRON": 18346.0
+      "DATES": 14042.5,
+      "FIGS": 13733.5,
+      "HAMPER": 45983.0,
+      "SAFFRON": 30452.5
      },
-     "commit": "4b57387"
+     "commit": "9ae4a54"
     },
     {
      "member": "TheRealReverseFlash",
