@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 14:22",
+ "updated": "2026-12-14 15:56",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -343,6 +343,21 @@
      "commit": "9ae4a54"
     },
     {
+     "member": "jaisheth0",
+     "submissions": 2,
+     "errors": 0,
+     "last_submission": "2026-12-14 15:56",
+     "last_status": "ok",
+     "pnl": 75131.5,
+     "products": {
+      "DATES": 14062.0,
+      "FIGS": 9131.0,
+      "HAMPER": 27223.5,
+      "SAFFRON": 24715.0
+     },
+     "commit": "e4fa70a"
+    },
+    {
      "member": "TheRealReverseFlash",
      "submissions": 1,
      "errors": 0,
@@ -356,21 +371,6 @@
       "SAFFRON": 14480.5
      },
      "commit": "a6f6e18"
-    },
-    {
-     "member": "jaisheth0",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-08 18:00",
-     "last_status": "ok",
-     "pnl": 57963.5,
-     "products": {
-      "DATES": 10439.5,
-      "FIGS": 6113.5,
-      "HAMPER": 28630.5,
-      "SAFFRON": 12780.0
-     },
-     "commit": "8087528"
     },
     {
      "member": "daksheshm",
