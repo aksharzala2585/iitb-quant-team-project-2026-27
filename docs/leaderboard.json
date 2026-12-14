@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 19:31",
+ "updated": "2026-12-14 20:06",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -232,7 +232,7 @@
    "week": 2,
    "title": "Week 2: Mean reversion and baskets",
    "start": "2026-12-08 18:00",
-   "end": "2026-12-14 23:59",
+   "end": "2026-12-16 23:59",
    "status": "live",
    "products": [
     "DATES",
