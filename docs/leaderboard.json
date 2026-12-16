@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 15:51",
+ "updated": "2026-12-16 19:21",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -272,6 +272,21 @@
      "commit": "5f2d105"
     },
     {
+     "member": "Dhruv271007",
+     "submissions": 4,
+     "errors": 0,
+     "last_submission": "2026-12-16 19:21",
+     "last_status": "ok",
+     "pnl": 119887.5,
+     "products": {
+      "DATES": 19469.0,
+      "FIGS": 18884.0,
+      "HAMPER": 46710.0,
+      "SAFFRON": 34824.5
+     },
+     "commit": "000a693"
+    },
+    {
      "member": "shiventoshniwal",
      "submissions": 5,
      "errors": 0,
@@ -341,21 +356,6 @@
       "SAFFRON": 34029.0
      },
      "commit": "9cbf9da"
-    },
-    {
-     "member": "Dhruv271007",
-     "submissions": 3,
-     "errors": 0,
-     "last_submission": "2026-12-16 15:51",
-     "last_status": "ok",
-     "pnl": 115810.5,
-     "products": {
-      "DATES": 19467.0,
-      "FIGS": 18142.0,
-      "HAMPER": 46491.5,
-      "SAFFRON": 31710.0
-     },
-     "commit": "1b46660"
     },
     {
      "member": "jaisheth0",
