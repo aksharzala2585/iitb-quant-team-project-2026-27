@@ -182,21 +182,27 @@ function weekScoreHtml(w) {
 function manualHtml(w) {
   const m = manualFor(w);
   if (!m) return "";
-  let h = `<div class="sec"><h3>Manual challenge: ${esc(m.title)}</h3>
-    <p>${esc(m.note || "")}</p><div class="grid2"><div class="scroll"><table><thead><tr>
-    <th class="l">Crate</th><th>×</th><th>Divers</th><th>Members</th><th>Pays</th></tr></thead><tbody>`;
-  (m.crates || []).forEach(c => {
-    h += `<tr><td class="l"><b>${esc(c.crate)}</b></td><td>${c.multiplier}</td><td>${c.divers}</td>
-      <td>${c.members}</td><td>${fmt(c.payout)}</td></tr>`;
-  });
-  h += `</tbody></table></div><div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Member</th>
-    <th class="l">Crates</th><th>Profit</th><th>Points /15</th></tr></thead><tbody>`;
+  const hasCrates = (m.crates || []).length > 0;
+  const pickL = m.pick_label || "Crates", valL = m.value_label || "Profit";
+  const val = v => (m.value_decimals ? Number(v).toFixed(m.value_decimals) : fmt(v));
+  let h = `<div class="sec"><h3>Manual challenge: ${esc(m.title)}</h3><p>${esc(m.note || "")}</p>`;
+  if (hasCrates) {
+    h += `<div class="grid2"><div class="scroll"><table><thead><tr>
+      <th class="l">Crate</th><th>×</th><th>Divers</th><th>Members</th><th>Pays</th></tr></thead><tbody>`;
+    m.crates.forEach(c => {
+      h += `<tr><td class="l"><b>${esc(c.crate)}</b></td><td>${c.multiplier}</td><td>${c.divers}</td>
+        <td>${c.members}</td><td>${fmt(c.payout)}</td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+  }
+  h += `<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Member</th>
+    <th class="l">${esc(pickL)}</th><th>${esc(valL)}</th><th>Points /15</th></tr></thead><tbody>`;
   m.results.forEach((r, i) => {
     h += `<tr class="${i === 0 ? "top1" : ""}"><td class="l rank">${i + 1}</td><td class="l">${esc(r.member)}</td>
-      <td class="l">${esc(r.picks)}</td><td class="${cls(r.profit)}">${fmt(r.profit)}</td>
+      <td class="l">${esc(r.picks)}</td><td class="${cls(r.profit)}">${val(r.profit)}</td>
       <td class="main">${r.points.toFixed(1)}</td></tr>`;
   });
-  return h + "</tbody></table></div></div></div>";
+  return h + "</tbody></table></div>" + (hasCrates ? "</div>" : "") + "</div>";
 }
 
 function overallHtml() {

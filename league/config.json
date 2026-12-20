@@ -26,6 +26,20 @@
         "DATES",
         "FIGS"
       ]
+    },
+    {
+      "week": 3,
+      "title": "Week 3: Grand final",
+      "start": "2026-12-20 18:00",
+      "end": "2026-12-27 23:59",
+      "products": [
+        "TEAK",
+        "COPPER",
+        "SAFFRON",
+        "HAMPER",
+        "DATES",
+        "FIGS"
+      ]
     }
   ]
 }

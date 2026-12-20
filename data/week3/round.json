@@ -1,0 +1,16 @@
+{
+  "week": 3,
+  "days": [
+    -2,
+    -1,
+    0
+  ],
+  "limits": {
+    "TEAK": 50,
+    "COPPER": 50,
+    "SAFFRON": 50,
+    "HAMPER": 60,
+    "DATES": 180,
+    "FIGS": 120
+  }
+}

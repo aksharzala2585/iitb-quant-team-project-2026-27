@@ -103,6 +103,70 @@
           "points": 6.08
         }
       ]
+    },
+    "2": {
+      "title": "The Fish Market",
+      "note": "9 members took part. Score out of 100, scaled to 15 points.",
+      "pick_label": "Bids",
+      "value_label": "Score /100",
+      "value_decimals": 1,
+      "crates": [],
+      "results": [
+        {
+          "member": "jaisheth0",
+          "picks": "958 / 986",
+          "profit": 100.0,
+          "points": 15.0
+        },
+        {
+          "member": "SS3642",
+          "picks": "958 / 987",
+          "profit": 99.1,
+          "points": 14.86
+        },
+        {
+          "member": "TanavGupta",
+          "picks": "958 / 988",
+          "profit": 98.0,
+          "points": 14.7
+        },
+        {
+          "member": "25b1095",
+          "picks": "957 / 985",
+          "profit": 95.8,
+          "points": 14.37
+        },
+        {
+          "member": "medhansh",
+          "picks": "962 / 992",
+          "profit": 92.6,
+          "points": 13.89
+        },
+        {
+          "member": "Dhruv271007",
+          "picks": "960 / 992",
+          "profit": 92.5,
+          "points": 13.88
+        },
+        {
+          "member": "preritadvani",
+          "picks": "955 / 983",
+          "profit": 87.8,
+          "points": 13.17
+        },
+        {
+          "member": "shiventoshniwal",
+          "picks": "955 / 982",
+          "profit": 85.1,
+          "points": 12.76
+        },
+        {
+          "member": "svschakri",
+          "picks": "952 / 978",
+          "profit": 75.6,
+          "points": 11.34
+        }
+      ]
     }
   }
 }
