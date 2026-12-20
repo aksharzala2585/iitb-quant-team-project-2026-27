@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 00:00",
+ "updated": "2026-12-20 14:08",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -524,6 +524,22 @@
      }
     }
    ]
+  },
+  {
+   "week": 3,
+   "title": "Week 3: Grand final",
+   "start": "2026-12-20 18:00",
+   "end": "2026-12-27 23:59",
+   "status": "upcoming",
+   "products": [
+    "COPPER",
+    "DATES",
+    "FIGS",
+    "HAMPER",
+    "SAFFRON",
+    "TEAK"
+   ],
+   "rows": []
   }
  ]
 }
