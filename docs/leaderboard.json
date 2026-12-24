@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 14:43",
+ "updated": "2026-12-24 17:48",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -559,20 +559,20 @@
     },
     {
      "member": "svschakri",
-     "submissions": 2,
+     "submissions": 3,
      "errors": 0,
-     "last_submission": "2026-12-23 21:43",
+     "last_submission": "2026-12-24 17:48",
      "last_status": "ok",
-     "pnl": 150098.5,
+     "pnl": 153285.0,
      "products": {
-      "COPPER": 38144.5,
+      "COPPER": 42623.5,
       "DATES": 15429.0,
-      "FIGS": 9333.0,
+      "FIGS": 9440.0,
       "HAMPER": 38805.5,
-      "SAFFRON": 31576.5,
-      "TEAK": 16810.0
+      "SAFFRON": 27009.5,
+      "TEAK": 19977.5
      },
-     "commit": "e94108a"
+     "commit": "439dfd9"
     },
     {
      "member": "Organizer benchmark",
