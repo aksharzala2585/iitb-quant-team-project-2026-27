@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 10:28",
+ "updated": "2026-12-26 01:21",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -592,6 +592,23 @@
      "commit": "439dfd9"
     },
     {
+     "member": "25b1095",
+     "submissions": 2,
+     "errors": 0,
+     "last_submission": "2026-12-26 01:21",
+     "last_status": "ok",
+     "pnl": 153103.5,
+     "products": {
+      "COPPER": 45248.5,
+      "DATES": 15963.0,
+      "FIGS": 9636.0,
+      "HAMPER": 28557.5,
+      "SAFFRON": 33655.0,
+      "TEAK": 20043.5
+     },
+     "commit": "23f3c5c"
+    },
+    {
      "member": "Organizer benchmark",
      "benchmark": true,
      "pnl": 148221.0,
@@ -688,23 +705,6 @@
       "TEAK": 0.0
      },
      "commit": "000a693"
-    },
-    {
-     "member": "25b1095",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-20 18:00",
-     "last_status": "ok",
-     "pnl": 53687.0,
-     "products": {
-      "COPPER": 0.0,
-      "DATES": 13882.0,
-      "FIGS": 5461.0,
-      "HAMPER": 30417.0,
-      "SAFFRON": 3927.0,
-      "TEAK": 0.0
-     },
-     "commit": "971167a"
     },
     {
      "member": "jaisheth0",
