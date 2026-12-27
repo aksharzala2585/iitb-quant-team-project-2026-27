@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 22:24",
+ "updated": "2026-12-27 22:27",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -541,6 +541,23 @@
    ],
    "rows": [
     {
+     "member": "TanavGupta",
+     "submissions": 7,
+     "errors": 0,
+     "last_submission": "2026-12-27 22:27",
+     "last_status": "ok",
+     "pnl": 164885.5,
+     "products": {
+      "COPPER": 49224.5,
+      "DATES": 15723.0,
+      "FIGS": 8618.0,
+      "HAMPER": 31500.5,
+      "SAFFRON": 35793.5,
+      "TEAK": 24026.0
+     },
+     "commit": "0ea2e44"
+    },
+    {
      "member": "medhansh",
      "submissions": 5,
      "errors": 0,
@@ -556,23 +573,6 @@
       "TEAK": 25229.5
      },
      "commit": "c6efcbd"
-    },
-    {
-     "member": "TanavGupta",
-     "submissions": 6,
-     "errors": 0,
-     "last_submission": "2026-12-27 22:24",
-     "last_status": "ok",
-     "pnl": 164316.0,
-     "products": {
-      "COPPER": 49224.5,
-      "DATES": 15977.0,
-      "FIGS": 8618.0,
-      "HAMPER": 31228.0,
-      "SAFFRON": 35041.5,
-      "TEAK": 24227.0
-     },
-     "commit": "9e013ec"
     },
     {
      "member": "jaisheth0",
