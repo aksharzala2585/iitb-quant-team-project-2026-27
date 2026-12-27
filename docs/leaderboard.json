@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 22:58",
+ "updated": "2026-12-27 23:30",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -529,7 +529,7 @@
    "week": 3,
    "title": "Week 3: Grand final",
    "start": "2026-12-20 18:00",
-   "end": "2026-12-27 23:59",
+   "end": "2026-12-30 23:59",
    "status": "live",
    "products": [
     "COPPER",
@@ -540,6 +540,19 @@
     "TEAK"
    ],
    "rows": [
+    {
+     "member": "Organizer benchmark",
+     "benchmark": true,
+     "pnl": 171466.0,
+     "products": {
+      "COPPER": 53327.5,
+      "DATES": 14413.0,
+      "FIGS": 9489.0,
+      "HAMPER": 35454.5,
+      "SAFFRON": 34195.0,
+      "TEAK": 24587.0
+     }
+    },
     {
      "member": "clanmanviv",
      "submissions": 2,
@@ -658,19 +671,6 @@
       "TEAK": 21948.0
      },
      "commit": "53a079f"
-    },
-    {
-     "member": "Organizer benchmark",
-     "benchmark": true,
-     "pnl": 148221.0,
-     "products": {
-      "COPPER": 33145.5,
-      "DATES": 14403.0,
-      "FIGS": 9808.0,
-      "HAMPER": 32131.5,
-      "SAFFRON": 34146.0,
-      "TEAK": 24587.0
-     }
     },
     {
      "member": "Dhruv271007",
