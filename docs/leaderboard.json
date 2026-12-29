@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 13:41",
+ "updated": "2026-12-29 17:14",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -605,6 +605,23 @@
      "commit": "2a211d5"
     },
     {
+     "member": "preritadvani",
+     "submissions": 12,
+     "errors": 0,
+     "last_submission": "2026-12-29 17:14",
+     "last_status": "ok",
+     "pnl": 160563.5,
+     "products": {
+      "COPPER": 49713.0,
+      "DATES": 15472.5,
+      "FIGS": 9229.0,
+      "HAMPER": 30613.0,
+      "SAFFRON": 33588.0,
+      "TEAK": 21948.0
+     },
+     "commit": "6b2cb35"
+    },
+    {
      "member": "jaisheth0",
      "submissions": 4,
      "errors": 0,
@@ -620,23 +637,6 @@
       "TEAK": 23741.0
      },
      "commit": "80a9bb6"
-    },
-    {
-     "member": "preritadvani",
-     "submissions": 11,
-     "errors": 0,
-     "last_submission": "2026-12-28 13:41",
-     "last_status": "ok",
-     "pnl": 155215.0,
-     "products": {
-      "COPPER": 44364.5,
-      "DATES": 15472.5,
-      "FIGS": 9229.0,
-      "HAMPER": 30613.0,
-      "SAFFRON": 33588.0,
-      "TEAK": 21948.0
-     },
-     "commit": "1f44dcc"
     },
     {
      "member": "svschakri",
