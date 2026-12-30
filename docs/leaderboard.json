@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 23:21",
+ "updated": "2026-12-30 23:59",
  "repo_name": "quant-bot",
  "submissions_per_day": 5,
  "weeks": [
@@ -530,7 +530,7 @@
    "title": "Week 3: Grand final",
    "start": "2026-12-20 18:00",
    "end": "2026-12-30 23:59",
-   "status": "live",
+   "status": "final",
    "products": [
     "COPPER",
     "DATES",
@@ -555,19 +555,15 @@
       "SAFFRON": 31487.0,
       "TEAK": 25787.5
      },
-     "commit": "f1fe412"
-    },
-    {
-     "member": "Organizer benchmark",
-     "benchmark": true,
-     "pnl": 171466.0,
-     "products": {
-      "COPPER": 53327.5,
-      "DATES": 14413.0,
-      "FIGS": 9489.0,
-      "HAMPER": 35454.5,
-      "SAFFRON": 34195.0,
-      "TEAK": 24587.0
+     "commit": "f1fe412",
+     "final_pnl": 402288.5,
+     "final_products": {
+      "COPPER": 100884.0,
+      "DATES": 43450.5,
+      "FIGS": 42418.0,
+      "HAMPER": 102966.5,
+      "SAFFRON": 62282.5,
+      "TEAK": 50287.0
      }
     },
     {
@@ -585,24 +581,38 @@
       "SAFFRON": 31501.0,
       "TEAK": 25008.0
      },
-     "commit": "a9b5a9e"
+     "commit": "a9b5a9e",
+     "final_pnl": 397332.5,
+     "final_products": {
+      "COPPER": 99503.0,
+      "DATES": 45118.0,
+      "FIGS": 41022.0,
+      "HAMPER": 99748.0,
+      "SAFFRON": 64157.0,
+      "TEAK": 47784.5
+     }
     },
     {
-     "member": "preritadvani",
-     "submissions": 14,
-     "errors": 0,
-     "last_submission": "2026-12-30 12:32",
-     "last_status": "ok",
-     "pnl": 164825.5,
+     "member": "Organizer benchmark",
+     "benchmark": true,
+     "pnl": 171466.0,
      "products": {
-      "COPPER": 49713.0,
-      "DATES": 15472.5,
-      "FIGS": 9229.0,
-      "HAMPER": 33375.0,
-      "SAFFRON": 33588.0,
-      "TEAK": 23448.0
+      "COPPER": 53327.5,
+      "DATES": 14413.0,
+      "FIGS": 9489.0,
+      "HAMPER": 35454.5,
+      "SAFFRON": 34195.0,
+      "TEAK": 24587.0
      },
-     "commit": "f019889"
+     "final_pnl": 380525.5,
+     "final_products": {
+      "COPPER": 103153.5,
+      "DATES": 37224.0,
+      "FIGS": 27932.0,
+      "HAMPER": 107270.5,
+      "SAFFRON": 58049.0,
+      "TEAK": 46896.5
+     }
     },
     {
      "member": "TanavGupta",
@@ -619,7 +629,42 @@
       "SAFFRON": 35041.5,
       "TEAK": 24227.0
      },
-     "commit": "2a211d5"
+     "commit": "2a211d5",
+     "final_pnl": 373189.0,
+     "final_products": {
+      "COPPER": 94497.5,
+      "DATES": 45131.5,
+      "FIGS": 35863.0,
+      "HAMPER": 96348.0,
+      "SAFFRON": 57281.5,
+      "TEAK": 44067.5
+     }
+    },
+    {
+     "member": "preritadvani",
+     "submissions": 14,
+     "errors": 0,
+     "last_submission": "2026-12-30 12:32",
+     "last_status": "ok",
+     "pnl": 164825.5,
+     "products": {
+      "COPPER": 49713.0,
+      "DATES": 15472.5,
+      "FIGS": 9229.0,
+      "HAMPER": 33375.0,
+      "SAFFRON": 33588.0,
+      "TEAK": 23448.0
+     },
+     "commit": "f019889",
+     "final_pnl": 373064.5,
+     "final_products": {
+      "COPPER": 96262.5,
+      "DATES": 41175.5,
+      "FIGS": 31302.0,
+      "HAMPER": 97958.0,
+      "SAFFRON": 59983.5,
+      "TEAK": 46383.0
+     }
     },
     {
      "member": "jaisheth0",
@@ -636,24 +681,16 @@
       "SAFFRON": 32057.5,
       "TEAK": 23693.5
      },
-     "commit": "ec07979"
-    },
-    {
-     "member": "svschakri",
-     "submissions": 4,
-     "errors": 0,
-     "last_submission": "2026-12-28 10:45",
-     "last_status": "ok",
-     "pnl": 153646.0,
-     "products": {
-      "COPPER": 42623.5,
-      "DATES": 15429.0,
-      "FIGS": 9440.0,
-      "HAMPER": 38805.5,
-      "SAFFRON": 27113.0,
-      "TEAK": 20235.0
-     },
-     "commit": "83b20a0"
+     "commit": "ec07979",
+     "final_pnl": 358672.0,
+     "final_products": {
+      "COPPER": 92086.0,
+      "DATES": 39972.5,
+      "FIGS": 30963.0,
+      "HAMPER": 95397.5,
+      "SAFFRON": 54092.0,
+      "TEAK": 46161.0
+     }
     },
     {
      "member": "25b1095",
@@ -670,7 +707,16 @@
       "SAFFRON": 33655.0,
       "TEAK": 20043.5
      },
-     "commit": "23f3c5c"
+     "commit": "23f3c5c",
+     "final_pnl": 354972.0,
+     "final_products": {
+      "COPPER": 82121.5,
+      "DATES": 41981.0,
+      "FIGS": 35266.0,
+      "HAMPER": 96206.0,
+      "SAFFRON": 59708.0,
+      "TEAK": 39689.5
+     }
     },
     {
      "member": "Dhruv271007",
@@ -687,7 +733,42 @@
       "SAFFRON": 28818.5,
       "TEAK": 19672.0
      },
-     "commit": "cec65e7"
+     "commit": "cec65e7",
+     "final_pnl": 327311.5,
+     "final_products": {
+      "COPPER": 90750.0,
+      "DATES": 39687.0,
+      "FIGS": 32353.0,
+      "HAMPER": 76089.0,
+      "SAFFRON": 54437.0,
+      "TEAK": 33995.5
+     }
+    },
+    {
+     "member": "svschakri",
+     "submissions": 4,
+     "errors": 0,
+     "last_submission": "2026-12-28 10:45",
+     "last_status": "ok",
+     "pnl": 153646.0,
+     "products": {
+      "COPPER": 42623.5,
+      "DATES": 15429.0,
+      "FIGS": 9440.0,
+      "HAMPER": 38805.5,
+      "SAFFRON": 27113.0,
+      "TEAK": 20235.0
+     },
+     "commit": "83b20a0",
+     "final_pnl": 318729.0,
+     "final_products": {
+      "COPPER": 85293.5,
+      "DATES": 36406.5,
+      "FIGS": 34082.0,
+      "HAMPER": 76222.5,
+      "SAFFRON": 49234.0,
+      "TEAK": 37490.5
+     }
     },
     {
      "member": "shiventoshniwal",
@@ -704,24 +785,16 @@
       "SAFFRON": 24106.5,
       "TEAK": 19234.5
      },
-     "commit": "d433af1"
-    },
-    {
-     "member": "TheRealReverseFlash",
-     "submissions": 1,
-     "errors": 0,
-     "last_submission": "2026-12-20 18:00",
-     "last_status": "ok",
-     "pnl": 87227.5,
-     "products": {
-      "COPPER": 24969.0,
-      "DATES": 13632.0,
-      "FIGS": 9930.0,
-      "HAMPER": 29429.0,
-      "SAFFRON": 5305.5,
-      "TEAK": 3962.0
-     },
-     "commit": "a6f6e18"
+     "commit": "d433af1",
+     "final_pnl": 303163.0,
+     "final_products": {
+      "COPPER": 73768.0,
+      "DATES": 33089.0,
+      "FIGS": 22505.0,
+      "HAMPER": 92858.5,
+      "SAFFRON": 42348.5,
+      "TEAK": 38594.0
+     }
     },
     {
      "member": "SS3642",
@@ -738,7 +811,42 @@
       "SAFFRON": 14361.0,
       "TEAK": 7690.5
      },
-     "commit": "5f2d105"
+     "commit": "5f2d105",
+     "final_pnl": 236482.5,
+     "final_products": {
+      "COPPER": 28938.0,
+      "DATES": 36891.5,
+      "FIGS": 30373.5,
+      "HAMPER": 79594.5,
+      "SAFFRON": 44807.0,
+      "TEAK": 15878.0
+     }
+    },
+    {
+     "member": "TheRealReverseFlash",
+     "submissions": 1,
+     "errors": 0,
+     "last_submission": "2026-12-20 18:00",
+     "last_status": "ok",
+     "pnl": 87227.5,
+     "products": {
+      "COPPER": 24969.0,
+      "DATES": 13632.0,
+      "FIGS": 9930.0,
+      "HAMPER": 29429.0,
+      "SAFFRON": 5305.5,
+      "TEAK": 3962.0
+     },
+     "commit": "a6f6e18",
+     "final_pnl": 188508.5,
+     "final_products": {
+      "COPPER": 56594.5,
+      "DATES": 30119.0,
+      "FIGS": 19430.0,
+      "HAMPER": 53032.0,
+      "SAFFRON": 22285.5,
+      "TEAK": 7047.5
+     }
     },
     {
      "member": "daksheshm",
@@ -755,7 +863,16 @@
       "SAFFRON": -713.0,
       "TEAK": 6630.0
      },
-     "commit": "37795af"
+     "commit": "37795af",
+     "final_pnl": 98727.5,
+     "final_products": {
+      "COPPER": 15566.5,
+      "DATES": 11835.0,
+      "FIGS": 7791.5,
+      "HAMPER": 35462.0,
+      "SAFFRON": 6111.0,
+      "TEAK": 21961.5
+     }
     }
    ]
   }
